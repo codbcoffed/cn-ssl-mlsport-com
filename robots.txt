@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://codbcoffed.github.io/cn-ssl-mlsport-com/sitemap.xml

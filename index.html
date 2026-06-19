@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>米兰体育app · 信息导览</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #faf9f6;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #2c3e50;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fffdf9;
+      padding: 2.2rem 2.5rem;
+      border-radius: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #1e2b38;
+      margin-bottom: 0.3rem;
+      border-left: 5px solid #cfb38c;
+      padding-left: 1rem;
+    }
+
+    .subhead {
+      color: #5a6b7a;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      padding-left: 1.4rem;
+      border-bottom: 1px solid #ece6db;
+      padding-bottom: 1rem;
+    }
+
+    .hero-card {
+      background: #f5f0e8;
+      border-radius: 20px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .hero-icon {
+      flex-shrink: 0;
+      background: #e2d4c0;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      color: #443d34;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      color: #2f3e4e;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin: 2rem 0 2rem 0;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #eae3d9;
+      border-radius: 18px;
+      padding: 1.4rem 1.3rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #3f4b57;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: #556574;
+    }
+
+    .audience-block {
+      background: #fbf8f3;
+      border-radius: 18px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.8rem 0;
+      border-left: 4px solid #c4a882;
+    }
+
+    .audience-block h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #36424f;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.8rem;
+      margin-top: 0.3rem;
+    }
+
+    .tag {
+      background: #edebe6;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      color: #2f3f4f;
+    }
+
+    .link-paragraph {
+      background: #f6f2ea;
+      padding: 1.2rem 1.5rem;
+      border-radius: 18px;
+      margin: 1.6rem 0;
+    }
+
+    .link-paragraph p {
+      font-size: 1rem;
+    }
+
+    .faq-summary {
+      margin: 2rem 0 0.5rem 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #e9e0d6;
+      padding: 0.8rem 0;
+    }
+
+    .faq-question {
+      font-weight: 500;
+      color: #2b3a48;
+    }
+
+    .faq-answer {
+      font-size: 0.93rem;
+      color: #5b6c7c;
+      margin-top: 0.2rem;
+    }
+
+    .note-box {
+      background: #f0ece4;
+      border-radius: 14px;
+      padding: 0.8rem 1.2rem;
+      font-size: 0.88rem;
+      color: #495a69;
+      margin-top: 1.6rem;
+      border: 1px solid #ddd6cb;
+    }
+
+    a {
+      color: #256b8c;
+      text-decoration: none;
+      border-bottom: 1px dotted #b6c8d4;
+    }
+
+    a:hover {
+      border-bottom: 2px solid #2a5d7a;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #8a9aa8;
+      font-size: 0.82rem;
+      margin-top: 2rem;
+      border-top: 1px solid #e5ddd3;
+      padding-top: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.5rem 1.2rem;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .hero-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.2rem;
+      }
+
+      .hero-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>米兰体育 · 快速识别</h1>
+    <div class="subhead">从用途到场景，一张卡片说清楚</div>
+
+    <!-- 主视觉卡片 -->
+    <div class="hero-card">
+      <div class="hero-icon">⚽</div>
+      <div class="hero-text">
+        <p><strong>米兰体育app</strong> 是一个整合体育资讯、赛事动态与社区互动的平台。如果你正在找一款能快速了解比赛走势、球队数据或赛后讨论的工具，可以留意这里提供的信息流聚合方式。</p>
+      </div>
+    </div>
+
+    <!-- 用途卡片 (两列) -->
+    <div class="card-grid">
+      <div class="card">
+        <h3>📋 信息阅览</h3>
+        <p>浏览赛事战报、球员统计、积分榜与转会传闻。内容更新频率较高，覆盖主流联赛与杯赛。</p>
+      </div>
+      <div class="card">
+        <h3>🗂️ 数据参考</h3>
+        <p>支持按球队、赛季或比赛类型筛选统计，适合赛前做功课或回顾经典对局细节。</p>
+      </div>
+      <div class="card">
+        <h3>💬 社区讨论</h3>
+        <p>每场比赛下方设有讨论区，可查看用户实时点评、战术分析帖或球队专题内容。</p>
+      </div>
+      <div class="card">
+        <h3>🔔 关注订阅</h3>
+        <p>可标记关注球队或赛事，收到相关推送提醒，减少手动查找的频次。</p>
+      </div>
+    </div>
+
+    <!-- 适合人群 (引用块风格) -->
+    <div class="audience-block">
+      <h3>🧑‍🤝‍🧑 适合这样的你</h3>
+      <div class="tag-list">
+        <span class="tag">⚡ 快速查阅赛果</span>
+        <span class="tag">📊 喜欢对比数据</span>
+        <span class="tag">🗣️ 参与球迷讨论</span>
+        <span class="tag">📱 习惯手机浏览</span>
+        <span class="tag">🔍 关注特定联赛</span>
+      </div>
+      <p style="margin-top: 0.6rem; font-size: 0.93rem;">无论你是只看关键比分的轻量用户，还是喜欢深挖技战术细节的爱好者，都能找到对应的信息模块。</p>
+    </div>
+
+    <!-- 自然链接段落 (嵌入句子) -->
+    <div class="link-paragraph">
+      <p>如果你对体育类应用的界面或功能设计感兴趣，可以了解 <a href="https://cn-ssl-mlsport.com">米兰体育app</a> 所提供的模块划分方式。它没有过于复杂的操作层级，首页即展示热门赛事与滚动资讯，适合快速上手。</p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-summary">
+      <div class="faq-item">
+        <div class="faq-question">❓ 内容覆盖哪些运动？</div>
+        <div class="faq-answer">以足球为主，同时包含篮球、网球、F1 等主流项目的资讯与数据，具体范围可在首页切换 sport 标签查看。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">❓ 是否需要注册才能浏览？</div>
+        <div class="faq-answer">大部分内容（战报、数据、讨论区）无需注册即可阅读。评论、收藏、推送等功能需创建账户后使用。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">❓ 信息更新及时吗？</div>
+        <div class="faq-answer">通常比赛结束后 15–30 分钟内会更新比分与简要战报，数据统计次日补充完整。</div>
+      </div>
+    </div>
+
+    <!-- 提示框 / 补充说明 -->
+    <div class="note-box">
+      ⚠️ 页面内所有信息仅供参考，具体功能与内容以实际使用时的版本为准。本页仅作介绍用途，不构成任何形式的推荐或承诺。
+    </div>
+
+    <div class="footer-note">
+      &copy; 介绍页 · 基于公开信息整理
+    </div>
+  </div>
+</body>
+</html>
